@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>親ページ</title>
+</head>
+<body>
+  <h1>元のページ</h1>
+  <button id="openBtn">about:blankでページを開く</button>
+
+  <script>
+    document.getElementById('openBtn').addEventListener('click', () => {
+      // 1. 新しい空白のタブを開く（第1引数を空文字または 'about:blank' にする）
+      const newWin = window.open('about:blank', '_blank');
+
+      // ポップアップブロックされた場合の対策
+      if (!newWin) {
+        alert('ポップアップがブロックされました。ブラウザの設定を確認してください。');
+        return;
+      }
+
+      // 2. 書き込むHTML・CSS・JSを文字列として用意
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html lang="ja">
+        <head>
+          <meta charset="UTF-8">
+          <title>動的に生成されたページ</title>
+          <style>
+            body {
+              font-family: sans-serif;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              height: 100vh;
+              margin: 0;
+              background-color: #f0f4f8;
+            }
+            button {
+              padding: 10px 20px;
+              font-size: 16px;
+              cursor: pointer;
+            }
+          </style>
+        </head>
+        <body>
+          <h1>URLは about:blank のままです</h1>
+          <p>このページはJavaScriptによってメモリ上で生成されました。</p>
+          <button onclick="alert('JavaScriptも正常に動作します！')">テストボタン</button>
+        </body>
+        </html>
+      `;
+
+      // 3. 新しいタブに書き込みを実行して完了させる
+      newWin.document.open();
+      newWin.document.write(htmlContent);
+      newWin.document.close();
+    });
+  </script>
+</body>
+</html>
